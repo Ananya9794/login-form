@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoginForm With Captcha</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .outer{
+            height: 100vh;
+            width: 100%;
+            background: rgb(234, 231, 231);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #c1efe7, #cbd2f1);
+        }
+        .login{
+            height: 480px;
+            width: 400px;
+            background: white;
+            padding: 40px;
+            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+        }
+        h1{
+            text-align: center;
+            padding: 20px;
+        }
+        input{
+            width: 100%;
+            height: 40px;
+            margin-bottom: 20px;
+            padding-left: 5px;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+        }
+        .full-width {
+            width: 100%;
+        }
+        input::placeholder { 
+            font-size: 15px;
+        }
+        input:focus {
+            outline: none;
+            }
+        #cp{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        #captcha{
+           font-weight: bold;
+        }
+        span{
+            background: rgb(246, 224, 164);
+            padding: 10px;
+            border-radius: 6px;
+        }
+        #refresh {
+            padding: 8px 20px;
+            border: none;
+            background: rgb(11, 88, 155);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #refresh:hover {
+            background:rgb(3, 72, 133);
+        }
+        .submit-btn{
+            width: 100%;
+            background: rgb(11, 88, 155);
+            border-radius: 6px;
+            color: white;
+            font-size: 20px;
+            border-bottom:none;
+        }
+        .submit-btn:hover{
+            background: rgb(3, 72, 133);
+            border-bottom: none; 
+            cursor: pointer;
+        }
+        .password-box{
+            position: relative;
+            width: 100%;
+        }
+        .show-password{
+            position: absolute;
+            top: 10%;
+            right: 5%;
+        }
+
+        @media(max-width:450px){
+            .login {
+                width:90%; 
+                padding:20px; 
+            }
+            #refresh {
+                 margin-top:10px; 
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="outer">
+            <div class="login">
+                <h1>Login Form</h1>
+                <form id="LoginForm">
+                    <input type="email" id="email" class="full-width" placeholder="Enter Email" required><br>
+                    <div class="password-box">
+                        <input type="password" id="password"  class="full-width" placeholder="Enter Password" required>
+                        <i class="fa-solid fa-eye show-password" onclick="passwordShow()"></i>
+                    </div>
+
+                    <div id="cp">
+                        <span id="captcha">hjytvl</span>
+                        <button type="button" id="refresh" onclick="generateCaptcha()"><i class="fa-solid fa-arrows-rotate"></i></button>
+                    </div>
+                    
+                    <input type="text" placeholder="Enter Captcha" id="matchCaptcha"><br><br>
+                    <input type="submit" value="Login" class="submit-btn" >
+                </form>
+            </div>
+    </div>
+
+    <script>
+        function passwordShow() {
+        const password = document.getElementById("password");
+        const eyeIcon = document.querySelector(".show-password");
+        if (password.type === "password") {
+            password.type = "text";
+            eyeIcon.classList.remove("fa-eye");
+            eyeIcon.classList.add("fa-eye-slash");
+        } else {
+            password.type = "password";
+            eyeIcon.classList.remove("fa-eye-slash");
+            eyeIcon.classList.add("fa-eye");
+        }
+        }
+
+        //to generate captcha
+
+        let text=""
+        function generateCaptcha(){
+            const captchaText="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+             text="";
+            for(let i=0;i<6;i++){
+                text+=captchaText.charAt(Math.floor((Math.random()*captchaText.length)));   
+            }
+           document.querySelector("#captcha").innerHTML=text;
+
+        }
+        generateCaptcha();
+        
+        const btn=document.querySelector("#LoginForm");
+        btn.addEventListener("submit",function(e){
+            e.preventDefault();
+
+            const inputCaptcha=document.querySelector("#matchCaptcha").value;
+            if(inputCaptcha!==text){
+                alert("Does not match captcha");
+                generateCaptcha();
+                return ;
+            }
+            
+            const cnfsubmit=confirm("Are you sure submit your Form !");
+            if(cnfsubmit){
+                window.location.href="welcome.html";
+            }
+            else{
+                alert("Form Submition Failed")
+            }
+        })
+  
+    </script>
+</body>
+</html> 
+
+
